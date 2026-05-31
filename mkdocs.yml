@@ -1,0 +1,63 @@
+site_name: Ashfiqur's Engineering Wiki
+site_description: Project case studies, engineering notes, and technical capability map.
+theme:
+  name: material
+  icon:
+    logo: material/book-open-page-variant
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - admonition
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# This defines the structural hierarchy of your wiki
+nav:
+  - Home: index.md
+  - Projects:
+    - Project Poysha Architecture: architecture/project-poysha.md
+  - Capabilities:
+    - Capability Map: capabilities/index.md
+    - Clean Architecture Boundaries: architecture/clean-architecture.md
+    - Async I/O & Event Loops: concurrency/async-io.md
+    - WebSocket Architecture: concurrency/websockets.md
+    - OS Virtualization & Hypervisors: cloud/virtualization.md
+    - Linux Networking Stack: cloud/linux-networking.md
+    - Memory Management & Leaks: architecture/memory-management.md
